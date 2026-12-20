@@ -23,3 +23,6 @@ ml/data/*
 .DS_Store
 Thumbs.db
 ~$*
+
+
+docs
