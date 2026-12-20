@@ -1,0 +1,25 @@
+# Python / FastAPI
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/local.properties
+mobile/ios/Pods/
+
+# ML datasets (too large for git)
+ml/data/*
+!ml/data/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
