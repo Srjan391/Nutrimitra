@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit dish" if dish and dish.id else "Add dish" }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ "Edit " ~ dish.name_en if dish and dish.id else "Add dish" }}</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/admin/dishes{% if dish and dish.id %}/{{ dish.id }}{% endif %}" class="grid">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>English name <input name="name_en" required value="{{ dish.name_en if dish else '' }}"></label>
+    <label>Nepali name <input name="name_ne" value="{{ dish.name_ne if dish else '' }}"></label>
+    <label>Default serving (g) <input type="number" step="any" min="1" name="default_serving_g" required value="{{ dish.default_serving_g if dish else '' }}"></label>
+    {% for field, label in nutrients %}
+    <label>{{ label }} per 100 g <input type="number" step="any" min="0" name="{{ field }}" required value="{{ dish[field] if dish else '' }}"></label>
+    {% endfor %}
+    <label class="wide">Model label <input name="model_label" value="{{ (dish.model_label or '') if dish else '' }}" placeholder="e.g. momo — must match a line in labels.txt">
+      <small class="muted">Links this dish to the photo classifier. Leave empty if the model can't recognise it.</small>
+    </label>
+    <div class="wide actions">
+      <button>Save</button>
+      <a href="/admin/dishes">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

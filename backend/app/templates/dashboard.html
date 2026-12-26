@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Overview</h1>
+<div class="tiles">
+  <a class="tile" href="/admin/dishes">
+    <span class="num">{{ dish_count }}</span>
+    <span>Nepali dishes</span>
+  </a>
+  <a class="tile {% if pending_count %}alert{% endif %}" href="/admin/products">
+    <span class="num">{{ pending_count }}</span>
+    <span>products waiting for review</span>
+  </a>
+  <a class="tile" href="/admin/accuracy">
+    <span class="num">{{ accuracy.top1_pct if accuracy.top1_pct is not none else "–" }}{% if accuracy.top1_pct is not none %}%{% endif %}</span>
+    <span>dish classifier top-1 accuracy (30 days)</span>
+  </a>
+</div>
+{% endblock %}

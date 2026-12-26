@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dishes{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>Nepali dishes</h1>
+  <a class="button" href="/admin/dishes/new">Add dish</a>
+</div>
+<form method="get" class="search">
+  <input name="q" value="{{ q }}" placeholder="Search by English or Nepali name">
+  <button>Search</button>
+</form>
+<table>
+  <thead>
+    <tr><th>English</th><th>Nepali</th><th>Serving (g)</th><th>kcal</th><th>Protein</th><th>Carb</th><th>Fat</th><th>Model label</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for d in dishes %}
+    <tr>
+      <td><a href="/admin/dishes/{{ d.id }}">{{ d.name_en }}</a></td>
+      <td>{{ d.name_ne }}</td>
+      <td>{{ d.default_serving_g|round|int }}</td>
+      <td>{{ d.kcal_100g }}</td>
+      <td>{{ d.protein_100g }}</td>
+      <td>{{ d.carb_100g }}</td>
+      <td>{{ d.fat_100g }}</td>
+      <td>{% if d.model_label %}<code>{{ d.model_label }}</code>{% else %}<span class="muted">none</span>{% endif %}</td>
+      <td>
+        <form method="post" action="/admin/dishes/{{ d.id }}/delete" class="inline" onsubmit="return confirm('Delete {{ d.name_en }}?')">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="link danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="9" class="muted">No dishes found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="muted">Nutrition values are per 100 g.</p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Correct product{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Correct and approve</h1>
+  <p class="muted">Barcode <code>{{ product.barcode or "none" }}</code>. Values per 100 g.</p>
+  <form method="post" action="/admin/products/{{ product.id }}" class="grid">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Name <input name="name" required value="{{ product.name }}"></label>
+    <label>Brand <input name="brand" value="{{ product.brand }}"></label>
+    {% for field, label in nutrients %}
+    <label {% if field in product.uncertain_fields %}class="flag"{% endif %}>{{ label }}
+      <input type="number" step="any" min="0" name="{{ field }}" required value="{{ product[field] }}">
+      {% if field in product.uncertain_fields %}<small>Hard to read on the label, please check</small>{% endif %}
+    </label>
+    {% endfor %}
+    <div class="wide actions">
+      <button>Save and approve</button>
+      <a href="/admin/products">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

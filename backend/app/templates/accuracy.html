@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Model accuracy{% endblock %}
+{% block content %}
+<h1>Dish classifier accuracy</h1>
+<p class="muted">Last 30 days. Only photos where the user confirmed a guess or corrected it to another dish are counted.</p>
+<div class="tiles">
+  <div class="tile">
+    <span class="num">{{ accuracy.top1_pct if accuracy.top1_pct is not none else "–" }}{% if accuracy.top1_pct is not none %}%{% endif %}</span>
+    <span>top-1 accuracy</span>
+  </div>
+  <div class="tile">
+    <span class="num">{{ accuracy.top3_pct if accuracy.top3_pct is not none else "–" }}{% if accuracy.top3_pct is not none %}%{% endif %}</span>
+    <span>top-3 accuracy (target 80%)</span>
+  </div>
+  <div class="tile">
+    <span class="num">{{ accuracy.total }}</span>
+    <span>confirmed or corrected photos</span>
+  </div>
+  <div class="tile">
+    <span class="num">{{ accuracy.discarded }}</span>
+    <span>photos abandoned without picking a dish</span>
+  </div>
+</div>
+
+<h2>By dish (worst first)</h2>
+<table>
+  <thead><tr><th>Actual dish</th><th>Photos</th><th>Top-1 correct</th><th>Accuracy</th></tr></thead>
+  <tbody>
+    {% for r in per_dish %}
+    <tr><td>{{ r.name }}</td><td>{{ r.total }}</td><td>{{ r.correct }}</td><td>{{ r.pct }}%</td></tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">No confirmed photos in the last 30 days.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
